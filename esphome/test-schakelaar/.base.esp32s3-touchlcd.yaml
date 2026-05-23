@@ -1,0 +1,70 @@
+esphome:
+  name: $devicename
+  friendly_name: $friendly_name
+  build_path: $devicename
+
+  on_boot:
+    priority: 225  # High priority to ensure it runs early in the boot process
+    then:
+      - light.turn_on:
+          id: backlight
+          brightness: 45%
+
+esp32:
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+
+# SPI Bus configuration for the LCD
+spi:
+  id: spi2_bus
+  clk_pin: GPIO10      
+  mosi_pin: GPIO13
+
+i2c:
+  sda: GPIO47
+  scl: GPIO48
+
+# Backlight Control
+output:
+  - platform: ledc
+    pin: 
+      number: 14
+      inverted: true
+    id: lcd_backlight_pwm
+
+light:
+  - platform: monochromatic
+    output: lcd_backlight_pwm
+    name: "Display Backlight"
+    id: backlight
+
+
+# Display Driver (ST7789)
+display:
+  - platform: st7789v
+    id: my_display
+    spi_id: spi2_bus
+    model: "Custom"
+
+    width: 172
+    height: 320
+
+    offset_width: 34
+    offset_height: 0
+
+    cs_pin: GPIO12
+    dc_pin: GPIO11
+    reset_pin: GPIO9
+    update_interval: 100ms
+    spi_mode: 0
+
+touchscreen:
+  platform: cst816
+  id: my_touchscreen
+#  interrupt_pin: GPIO21
+  reset_pin: GPIO17
+  update_interval: 10ms

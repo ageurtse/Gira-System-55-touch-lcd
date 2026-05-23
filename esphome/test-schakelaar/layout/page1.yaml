@@ -1,0 +1,246 @@
+bg_color: 0x0
+pad_all: 0
+scrollbar_mode: "OFF"
+
+widgets:
+  - obj:
+      id: ib_card
+      x: 0
+      y: 0
+      width: 50
+      height: 50
+      align: TOP_LEFT
+      bg_color: 0x070E1B
+      bg_opa: 95%
+      border_width: 1
+      border_color: 0x162038
+      border_opa: 20%
+      radius: 4
+      shadow_width: 0
+      shadow_color: 0xFBBF24
+      shadow_opa: 0%
+      scrollbar_mode: "OFF"
+      pad_all: 0
+      clickable: true
+      on_click:          
+        - lvgl.page.show: canvas_2
+      widgets:
+        - label:
+            id: ib_icon1
+            x: 9
+            y: 15
+            width: 30
+            height: 18
+            text: "\U000F1253"
+            text_font: mdi_icons_18
+            text_align: CENTER
+            text_color: 0xFBBF24
+            text_opa: 100%
+        - led:
+            id: ib_led_1
+            x: 39
+            y: 5
+            width: 5
+            height: 5
+            color: 0xFBBF24
+            brightness: 70%
+            border_width: 0
+            radius: 9999
+            shadow_width: 0
+
+  - obj:
+      id: ib_card_1
+      x: 0
+      y: 0
+      width: 50
+      height: 50
+      align: LEFT_MID
+      bg_color: 0x070E1B
+      bg_opa: 95%
+      border_width: 1
+      border_color: 0x162038
+      border_opa: 20%
+      radius: 4
+      shadow_width: 0
+      shadow_color: 0xFBBF24
+      shadow_opa: 0%
+      scrollbar_mode: "OFF"
+      pad_all: 0
+      on_click:          
+        - lvgl.page.show: canvas_1
+      widgets:
+        - label:
+            id: ib_icon_1
+            x: 12
+            y: 14
+            width: 25
+            height: 20
+            text: "\U000F0769"
+            text_font: mdi_icons_18
+            text_align: CENTER
+            text_color: 0xFBBF24
+            text_opa: 100%
+        - led:
+            id: ib_led_2
+            x: 40
+            y: 5
+            width: 5
+            height: 5
+            color: 0xfb232e
+            brightness: 70%
+            border_width: 0
+            radius: 9999
+            shadow_width: 0
+
+  - obj:
+      id: ib_card_2
+      x: 0
+      y: 0
+      width: 50
+      height: 50
+      align: BOTTOM_LEFT
+      bg_color: 0x070E1B
+      bg_opa: 95%
+      border_width: 1
+      border_color: 0x162038
+      border_opa: 20%
+      radius: 4
+      shadow_width: 0
+      shadow_color: 0xFBBF24
+      shadow_opa: 0%
+      scrollbar_mode: "OFF"
+      pad_all: 0
+
+      widgets:
+        - label:
+            id: ib_icon_2
+            x: 12
+            y: 15
+            width: 25
+            height: 18
+            text: "\uF013"
+            text_font: montserrat_18
+            text_align: CENTER
+            text_color: 0xFBBF24
+            text_opa: 100%
+        - led:
+            id: ib_led
+            x: 40
+            y: 5
+            width: 5
+            height: 5
+            color: 0xFBBF24
+            brightness: 70%
+            border_width: 0
+            radius: 9999
+            shadow_width: 0
+
+  - obj:
+      id: dm_card
+      x: 65
+      y: 23
+      width: 250
+      height: 125
+      bg_color: 0x070E1B
+      bg_opa: 95%
+      border_width: 1
+      border_color: 0x162038
+      border_opa: 20%
+      radius: 16
+      shadow_width: 0
+      shadow_color: 0xFBBF24
+      shadow_opa: 0%
+      scrollbar_mode: "OFF"
+      pad_all: 0
+      clickable: true 
+      on_click:          
+        - homeassistant.action:
+            action: light.toggle
+            data:
+              entity_id: light.shelly_eettafel
+
+      widgets:
+        - bar:
+            id: dm_bar_accent
+            x: 13
+            y: 13
+            width: 5
+            height: 99
+            value: 100
+            min_value: 0
+            max_value: 100
+            indicator:
+              bg_color: 0xFBBF24
+              radius: 3
+            bg_color: 0x0F1929
+            radius: 9999
+        - label:
+            id: dm_lbl_room
+            x: 26
+            y: 36
+            width: 115
+            height: 22
+            text: "Eetkamer"
+            text_color: 0xF1F5F9
+            text_align: LEFT
+            long_mode: CLIP
+            text_font: montserrat_18
+        - label:
+            id: dm_eettafel_percent
+            x: 149
+            y: 22
+            width: 88
+            height: 28
+            text: "-%"
+            text_color: 0xFBBF24
+            text_align: RIGHT
+            long_mode: CLIP
+            text_font: montserrat_24
+        - label:
+            id: dm_lbl_sub
+            x: 26
+            y: 66
+            width: 211
+            height: 18
+            text: "Eettafel"
+            text_color: 0x8E9FB8
+            text_align: LEFT
+            long_mode: CLIP
+            text_font: montserrat_12
+        - slider:
+            id: dm_eettafel
+            x: 26
+            y: 92
+            width: 211
+            height: 20
+            value: 75
+            min_value: 0
+            max_value: 100
+            bg_color: 0x0F1929
+            border_width: 0
+            radius: 9999
+            knob:
+              bg_color: 0xFFFFFF
+              border_width: 0
+              radius: 50
+              pad_all: 0
+            indicator:
+              bg_color: 0xFBBF24
+              bg_opa: 80%
+              radius: 10
+            animated: true
+            on_release:
+              - logger.log:
+                  format: "De waarde van x is: %.1f"
+                  args: [ x ]
+              - homeassistant.action:
+                  action: light.turn_on
+                  data:
+                    entity_id: light.shelly_eettafel
+                    brightness: !lambda return int(x);
+            on_value:
+              - lvgl.label.update:
+                  id: dm_eettafel_percent
+                  text:
+                    format: "%.0f%%"
+                    args: [ x / 2.55 ]

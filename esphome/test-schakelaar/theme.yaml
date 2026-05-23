@@ -1,0 +1,10 @@
+font:
+  - file:
+      url: "https://cdn.jsdelivr.net/npm/@mdi/font@latest/fonts/materialdesignicons-webfont.ttf"
+      type: web
+    id: mdi_icons_18
+    size: 18
+    glyphs: [
+      "\U000F1253",  # Lightbulb Group
+      "\U000F0769",  # Ceiling Light
+    ]

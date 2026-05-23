@@ -1,0 +1,32 @@
+substitutions:
+  devicename: test-schakelaar
+  light_name: Office
+  friendly_name: Test schakelaar
+
+packages:
+  - !include .base.yaml
+  - !include test-schakelaar/.base.esp32s3-touchlcd.yaml
+  - !include test-schakelaar/theme.yaml
+
+sensor:
+  - platform: homeassistant
+    id: Eetkamer
+    entity_id: light.shelly_eettafel
+    attribute: brightness
+    filters:
+      - clamp:
+          min_value: 0 # Clamps NaN
+          max_value: 255 # Optional
+    on_value:
+      - lvgl.slider.update:
+          id: dm_eettafel
+          value: !lambda return x;     
+
+lvgl:
+  <<: !include test-schakelaar/lvgl-base.yaml
+
+  pages:
+    - id: canvas_1
+      <<: !include test-schakelaar/layout/page1.yaml
+    - id: canvas_2
+      <<: !include test-schakelaar/layout/page2.yaml

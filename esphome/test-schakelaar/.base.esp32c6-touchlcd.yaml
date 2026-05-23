@@ -1,0 +1,72 @@
+esphome:
+  name: $devicename
+  friendly_name: $friendly_name
+  build_path: $devicename
+
+  on_boot:
+    priority: 225  # High priority to ensure it runs early in the boot process
+    then:
+      - light.turn_on:
+          id: backlight
+          brightness: 45%
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+# SPI Bus configuration for the LCD
+spi:
+  id: spi2_bus
+  clk_pin: 5      #5
+  mosi_pin: 
+    number: 4     #4
+    ignore_strapping_warning: true
+  miso_pin: 19
+
+i2c:
+  sda: GPIO18
+  scl: GPIO8
+
+# Backlight Control
+output:
+  - platform: ledc
+    pin: 
+      number: 15
+      inverted: true
+    id: lcd_backlight_pwm
+
+light:
+  - platform: monochromatic
+    output: lcd_backlight_pwm
+    name: "Display Backlight"
+    id: backlight
+
+
+# Display Driver (ST7789)
+display:
+  - platform: st7789v
+    id: my_display
+    spi_id: spi2_bus
+    model: "Custom"
+
+    width: 172
+    height: 320
+
+    offset_width: 34
+    offset_height: 0
+
+    cs_pin: GPIO07
+    dc_pin: GPIO06
+    reset_pin: GPIO14
+    update_interval: 10ms
+
+touchscreen:
+  platform: cst816
+  id: my_touchscreen
+  # Interrupt is nog working, now make use of update interval.
+  # interrupt_pin: 
+  #   number: GPIO22
+  #   inverted: False
+  reset_pin: GPIO21
+  update_interval: 10ms
